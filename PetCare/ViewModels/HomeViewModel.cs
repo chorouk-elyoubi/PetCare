@@ -1,12 +1,38 @@
-using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
 using PetCare.Models;
 
 namespace PetCare.ViewModels;
 
-public partial class HomeViewModel(MainViewModel main, User user)
-{
-    public string Title => user.Role == UserRole.Personnel ? "Espace personnel" : "Espace propriétaire";
-    public string Email => user.Email;
+public record Tab(string Title, string Icon = "", bool IsPaw = false);
+public record PlaceholderViewModel(string Message);
 
-    [RelayCommand] private void Logout() => main.ShowLogin();
+public partial class HomeViewModel : ObservableObject
+{
+    private readonly MainViewModel _main;
+    private readonly User _user;
+
+    public List<Tab> Tabs { get; }
+
+    [ObservableProperty] private Tab selected;
+    [ObservableProperty] private object? page;
+
+    public HomeViewModel(MainViewModel main, User user)
+    {
+        _main = main;
+        _user = user;
+
+        // Chaque rôle voit seulement ses pages (RF-03, RNF-05)
+        Tabs = user.Role == UserRole.Personnel
+            ? [new("Accueil", "\uE80F"), new("Propriétaires", "\uE716"), new("Animaux", IsPaw: true),
+               new("Rendez-vous", "\uE787"), new("Profil", "\uE77B")]
+            : [new("Accueil", "\uE80F"), new("Mes animaux", IsPaw: true),
+               new("Rendez-vous", "\uE787"), new("Profil", "\uE77B")];
+
+        selected = Tabs[0];
+        OnSelectedChanged(selected);
+    }
+
+    partial void OnSelectedChanged(Tab value) => Page = value.Title == "Profil"
+        ? new ProfileViewModel(_main, _user)
+        : new PlaceholderViewModel($"La page « {value.Title} » arrive bientôt.");
 }

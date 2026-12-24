@@ -1,0 +1,74 @@
+<UserControl x:Class="PetCare.Views.ProfileView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+    </UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="MON COMPTE"
+                Style="{StaticResource Label}"
+                Margin="0,0,0,12"/>
+        <Border Background="{StaticResource Mint}"
+                CornerRadius="16"
+                Padding="16"
+                Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="{Binding Name}"
+                        TextWrapping="Wrap"
+                        FontSize="20"
+                        FontWeight="Bold"/>
+                <TextBlock Text="{Binding Subtitle, Mode=OneWay}"
+                        Foreground="{StaticResource Muted}"/>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Field}">
+            <StackPanel>
+                <TextBlock Text="ADRESSE E-MAIL"
+                        Style="{StaticResource Label}"/>
+                <TextBlock Text="{Binding Email, Mode=OneWay}"
+                        Margin="0,8"/>
+                <StackPanel Visibility="{Binding IsOwner, Mode=OneWay, Converter={StaticResource Show}}">
+                    <TextBlock Text="TÉLÉPHONE"
+                            Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Phone, Mode=OneWay}"
+                            Margin="0,8"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <StackPanel Visibility="{Binding IsEditing, Converter={StaticResource Show}}">
+            <Border Style="{StaticResource Field}">
+                <StackPanel>
+                    <TextBlock Text="Nom complet"
+                            Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Field}">
+                <StackPanel>
+                    <TextBlock Text="Téléphone"
+                            Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding EditPhone, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{Binding Error}"
+                    Foreground="#B3261E"
+                    TextWrapping="Wrap"/>
+            <Button Content="Enregistrer"
+                    Style="{StaticResource Btn}"
+                    Command="{Binding SaveCommand}"/>
+            <Button Content="Annuler"
+                    Style="{StaticResource LinkBtn}"
+                    Command="{Binding CancelCommand}"/>
+        </StackPanel>
+        <StackPanel Visibility="{Binding IsOwner, Mode=OneWay, Converter={StaticResource Show}}">
+            <Button Content="Modifier mon profil"
+                    Style="{StaticResource SoftBtn}"
+                    Command="{Binding EditCommand}"/>
+        </StackPanel>
+        <Button Content="Se déconnecter"
+                Style="{StaticResource SoftBtn}"
+                Background="#FCE8E6"
+                Foreground="#A52F2A"
+                Command="{Binding LogoutCommand}"/>
+    </StackPanel>
+</UserControl>
