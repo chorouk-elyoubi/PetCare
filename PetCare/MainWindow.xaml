@@ -5,8 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PetCare"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="PetCare" Height="720" Width="460"
+        MinWidth="400"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}">
+    <ContentControl Content="{Binding Current}"
+            MaxWidth="420"
+            IsTabStop="False"/>
 </Window>
