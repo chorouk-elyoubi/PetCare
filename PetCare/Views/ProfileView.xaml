@@ -50,6 +50,14 @@
                     <TextBox Text="{Binding EditPhone, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
             </Border>
+            <Border Style="{StaticResource Field}">
+                <StackPanel>
+                    <TextBlock Text="Adresse"
+                            Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding EditAddress, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
             <TextBlock Text="{Binding Error}"
                     Foreground="#B3261E"
                     TextWrapping="Wrap"/>

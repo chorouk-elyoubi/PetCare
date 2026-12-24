@@ -12,13 +12,16 @@ public partial class ProfileViewModel : ObservableObject
     public string Email { get; }
     public bool IsOwner => _owner is not null;
     public string Name => _owner?.Name ?? "Personnel du centre";
+
     public string Phone => _owner?.Phone ?? "";
+    public string Address => _owner?.Address ?? "";
     public string Subtitle => _owner is null ? "Personnel"
         : $"Propriétaire · {_main.Owners.CountAnimals(_owner.Id)} animaux";
 
     [ObservableProperty] private bool isEditing;
     [ObservableProperty] private string editName = "";
     [ObservableProperty] private string editPhone = "";
+    [ObservableProperty] private string editAddress = "";
     [ObservableProperty] private string error = "";
 
     public ProfileViewModel(MainViewModel main, User user)
@@ -34,6 +37,7 @@ public partial class ProfileViewModel : ObservableObject
     {
         EditName = Name;
         EditPhone = Phone;
+        EditAddress = Address;
         Error = "";
         IsEditing = true;
     }
@@ -53,6 +57,7 @@ public partial class ProfileViewModel : ObservableObject
         IsEditing = false;
         OnPropertyChanged(nameof(Name));
         OnPropertyChanged(nameof(Phone));
+        OnPropertyChanged(nameof(Address));
     }
 
     [RelayCommand] private void Cancel() => IsEditing = false;
