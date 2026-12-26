@@ -59,7 +59,9 @@
         <TabControl Background="White" BorderBrush="{StaticResource Line}">
             <TabItem Header="Vaccinations">
                 <StackPanel Margin="8">
-                    <Button Content="+ Ajouter un vaccin" Style="{StaticResource Btn}"
+                    <Button Visibility="{Binding CanEdit, Mode=OneWay, Converter={StaticResource Show}}"
+                            Content="+ Ajouter un vaccin"
+                            Style="{StaticResource Btn}"
                             Command="{Binding AddVaccinationCommand}" Margin="0,0,0,12"/>
                     <TextBlock Text="Aucune vaccination enregistrée." TextAlignment="Center"
                                Foreground="{StaticResource Muted}"
@@ -74,7 +76,8 @@
                                         <TextBlock Text="{Binding NextDate, StringFormat='Rappel le {0:dd/MM/yyyy}'}"/>
                                         <TextBlock Text="{Binding Notes}" TextWrapping="Wrap"
                                                    Foreground="{StaticResource Muted}"/>
-                                        <StackPanel Orientation="Horizontal">
+                                        <StackPanel Orientation="Horizontal"
+                                                Visibility="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource Show}}">
                                             <Button Content="Modifier" Style="{StaticResource SoftBtn}"
                                                     Height="30" Width="90" Margin="0,6,8,0"
                                                     Command="{Binding DataContext.EditVaccinationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"

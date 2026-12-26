@@ -44,6 +44,7 @@ public partial class HomeViewModel : ObservableObject
             "Profil" => new ProfileViewModel(_main, _user),
             "Rappels" => new RemindersViewModel(_main),
             "Propriétaires" when _user.Role == UserRole.Personnel => new OwnersViewModel(_main, p => Page = p),
+            "Mes animaux" => new MyAnimalsViewModel(_main, _user, p => Page = p),
             "Animaux" => new AnimalsViewModel(_main, ShowAnimal),
             _ => new PlaceholderViewModel($"La page « {value.Title} » arrive bientôt.")
         };
