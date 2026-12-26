@@ -2,6 +2,9 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
+        <Button Content="+ Ajouter un animal" Style="{StaticResource Btn}"
+                Command="{Binding AddCommand}" Margin="0,0,0,12"/>
+
         <Border Style="{StaticResource Field}">
             <StackPanel>
                 <TextBlock Text="Rechercher par nom" Style="{StaticResource Label}"/>
@@ -47,6 +50,16 @@
                                 <TextBlock Text="{Binding Details}" Foreground="{StaticResource Muted}"/>
                                 <TextBlock Text="{Binding OwnerName}" Foreground="{StaticResource Primary}"
                                            FontSize="12"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Modifier" Style="{StaticResource SoftBtn}"
+                                            Height="30" Width="90" Margin="0,6,8,0"
+                                            Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    <Button Content="Supprimer" Style="{StaticResource SoftBtn}"
+                                            Height="30" Width="90" Margin="0,6,0,0"
+                                            Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
                             </StackPanel>
                         </DockPanel>
                     </Border>

@@ -1,5 +1,8 @@
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using PetCare.Models;
+using PetCare.Views;
 
 namespace PetCare.ViewModels;
 
@@ -37,5 +40,24 @@ public partial class AnimalsViewModel : ObservableObject
             .Select(a => new AnimalItem(a, owners.GetValueOrDefault(a.OwnerId, "Inconnu")))
             .ToList();
         IsEmpty = Items.Count == 0;
+    }
+
+    [RelayCommand] private void Add() => OpenForm(null);
+    [RelayCommand] private void Edit(AnimalItem item) => OpenForm(item.Animal);
+
+    private void OpenForm(Animal? animal)
+    {
+        var form = new AnimalFormWindow(new AnimalFormViewModel(_main, animal));
+        if (form.ShowDialog() == true) Load();
+    }
+
+    [RelayCommand]
+    private void Delete(AnimalItem item)
+    {
+        var answer = MessageBox.Show($"Supprimer {item.Name} et tout son dossier ?",
+            "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (answer != MessageBoxResult.Yes) return;
+        _main.Animals.Delete(item.Animal);
+        Load();
     }
 }
