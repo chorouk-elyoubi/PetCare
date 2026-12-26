@@ -35,7 +35,11 @@ public partial class HomeViewModel : ObservableObject
         partial void OnSelectedChanged(Tab value) => Page = value.Title switch
     {
         "Profil" => new ProfileViewModel(_main, _user),
-        "Animaux" => new AnimalsViewModel(_main),
+        "Animaux" => new AnimalsViewModel(_main, ShowAnimal),
         _ => new PlaceholderViewModel($"La page « {value.Title} » arrive bientôt.")
     };
+
+    // Ouvre la fiche ; « Retour » recharge la page de l'onglet actif
+    private void ShowAnimal(Animal animal) =>
+        Page = new AnimalDetailViewModel(_main, animal, () => OnSelectedChanged(Selected));
 }

@@ -51,12 +51,16 @@
                                 <TextBlock Text="{Binding OwnerName}" Foreground="{StaticResource Primary}"
                                            FontSize="12"/>
                                 <StackPanel Orientation="Horizontal">
+                                    <Button Content="Voir la fiche" Style="{StaticResource SoftBtn}"
+                                            Height="30" Width="84" Margin="0,6,6,0"
+                                            Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
                                     <Button Content="Modifier" Style="{StaticResource SoftBtn}"
-                                            Height="30" Width="90" Margin="0,6,8,0"
+                                            Height="30" Width="84" Margin="0,6,6,0"
                                             Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                             CommandParameter="{Binding}"/>
                                     <Button Content="Supprimer" Style="{StaticResource SoftBtn}"
-                                            Height="30" Width="90" Margin="0,6,0,0"
+                                            Height="30" Width="84" Margin="0,6,0,0"
                                             Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                             CommandParameter="{Binding}"/>
                                 </StackPanel>

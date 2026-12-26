@@ -12,6 +12,10 @@
             <v:AnimalsView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:AnimalDetailViewModel}">
+            <v:AnimalDetailView/>
+        </DataTemplate>
+
         <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
             <TextBlock Text="{Binding Message}"
                     TextWrapping="Wrap"

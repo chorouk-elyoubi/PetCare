@@ -16,6 +16,7 @@ public record AnimalItem(Animal Animal, string OwnerName)
 public partial class AnimalsViewModel : ObservableObject
 {
     private readonly MainViewModel _main;
+    private readonly Action<Animal> _open;
 
     public List<string> Filters { get; } = ["Tous", "Chiens", "Chats", "Autres"];
 
@@ -24,9 +25,10 @@ public partial class AnimalsViewModel : ObservableObject
     [ObservableProperty] private string filter = "Tous";
     [ObservableProperty] private bool isEmpty;
 
-    public AnimalsViewModel(MainViewModel main)
+    public AnimalsViewModel(MainViewModel main, Action<Animal> open)
     {
         _main = main;
+        _open = open;
         Load();
     }
 
@@ -42,6 +44,7 @@ public partial class AnimalsViewModel : ObservableObject
         IsEmpty = Items.Count == 0;
     }
 
+    [RelayCommand] private void Open(AnimalItem item) => _open(item.Animal);
     [RelayCommand] private void Add() => OpenForm(null);
     [RelayCommand] private void Edit(AnimalItem item) => OpenForm(item.Animal);
 
