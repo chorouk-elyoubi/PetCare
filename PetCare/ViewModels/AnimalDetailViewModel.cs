@@ -15,6 +15,8 @@ public partial class AnimalDetailViewModel : ObservableObject
     public Animal Animal { get; }
     public string OwnerName { get; }
     public string OwnerPhone { get; }
+    public bool CanEdit { get; } // faux pour le propriétaire (RNF-05)
+
 
     [ObservableProperty] private List<Vaccination> vaccinations = [];
     [ObservableProperty] private bool noVaccination;
@@ -36,8 +38,9 @@ public partial class AnimalDetailViewModel : ObservableObject
         }
     }
 
-    public AnimalDetailViewModel(MainViewModel main, Animal animal, Action goBack)
+    public AnimalDetailViewModel(MainViewModel main, Animal animal, Action goBack, bool canEdit = true)
     {
+        CanEdit = canEdit;
         _main = main;
         Animal = animal;
         _goBack = goBack;
@@ -61,6 +64,7 @@ public partial class AnimalDetailViewModel : ObservableObject
 
     private void OpenVaccinationForm(Vaccination? vaccination)
     {
+        if (!CanEdit) return;
         var form = new VaccinationFormWindow(
             new VaccinationFormViewModel(_main.Vaccinations, Animal.Id, vaccination));
         if (form.ShowDialog() == true) LoadVaccinations();
@@ -69,6 +73,7 @@ public partial class AnimalDetailViewModel : ObservableObject
     [RelayCommand]
     private void DeleteVaccination(Vaccination v)
     {
+        if (!CanEdit) return;
         var answer = MessageBox.Show($"Supprimer le vaccin « {v.Vaccine} » ?",
             "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (answer != MessageBoxResult.Yes) return;

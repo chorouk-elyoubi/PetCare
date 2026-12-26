@@ -31,6 +31,10 @@
                     Margin="0,30"
                     TextAlignment="Center"/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OwnersViewModel}"><v:OwnersView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OwnerFormViewModel}"> <v:OwnerFormView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OwnerDetailViewModel}"> <v:OwnerDetailView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MyAnimalsViewModel}"><v:MyAnimalsView/> </DataTemplate>
     </UserControl.Resources>
     <DockPanel>
         <StackPanel DockPanel.Dock="Top"
