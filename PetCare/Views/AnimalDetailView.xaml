@@ -1,6 +1,9 @@
 <UserControl x:Class="PetCare.Views.AnimalDetailView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+    </UserControl.Resources>
     <StackPanel>
         <Button Content="Retour à la liste" Style="{StaticResource LinkBtn}"
                 HorizontalAlignment="Left" Width="130" Height="32" Margin="0,0,0,8"
@@ -55,8 +58,38 @@
         <!-- Les trois onglets -->
         <TabControl Background="White" BorderBrush="{StaticResource Line}">
             <TabItem Header="Vaccinations">
-                <TextBlock Text="Les vaccinations arrivent à l’étape 6." TextWrapping="Wrap" TextAlignment="Center"
-                           Foreground="{StaticResource Muted}" Margin="12,24"/>
+                <StackPanel Margin="8">
+                    <Button Content="+ Ajouter un vaccin" Style="{StaticResource Btn}"
+                            Command="{Binding AddVaccinationCommand}" Margin="0,0,0,12"/>
+                    <TextBlock Text="Aucune vaccination enregistrée." TextAlignment="Center"
+                               Foreground="{StaticResource Muted}"
+                               Visibility="{Binding NoVaccination, Converter={StaticResource Show}}"/>
+                    <ItemsControl ItemsSource="{Binding Vaccinations}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Field}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Vaccine}" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Date, StringFormat='Fait le {0:dd/MM/yyyy}'}"/>
+                                        <TextBlock Text="{Binding NextDate, StringFormat='Rappel le {0:dd/MM/yyyy}'}"/>
+                                        <TextBlock Text="{Binding Notes}" TextWrapping="Wrap"
+                                                   Foreground="{StaticResource Muted}"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="Modifier" Style="{StaticResource SoftBtn}"
+                                                    Height="30" Width="90" Margin="0,6,8,0"
+                                                    Command="{Binding DataContext.EditVaccinationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <Button Content="Supprimer" Style="{StaticResource SoftBtn}"
+                                                    Height="30" Width="90" Margin="0,6,0,0"
+                                                    Command="{Binding DataContext.DeleteVaccinationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
             </TabItem>
             <TabItem Header="Traitements">
                 <TextBlock Text="Les traitements arrivent bientôt." TextWrapping="Wrap" TextAlignment="Center"

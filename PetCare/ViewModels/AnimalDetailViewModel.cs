@@ -1,16 +1,23 @@
+using System.Windows;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PetCare.Models;
+using PetCare.Views;
 
 namespace PetCare.ViewModels;
 
 // Fiche d'un animal (RF-24)
-public partial class AnimalDetailViewModel
+public partial class AnimalDetailViewModel : ObservableObject
 {
+    private readonly MainViewModel _main;
     private readonly Action _goBack;
 
     public Animal Animal { get; }
     public string OwnerName { get; }
     public string OwnerPhone { get; }
+
+    [ObservableProperty] private List<Vaccination> vaccinations = [];
+    [ObservableProperty] private bool noVaccination;
 
     public string BirthDate => Animal.BirthDate.ToString("dd/MM/yyyy");
     public string Weight => $"{Animal.Weight} kg";
@@ -31,13 +38,41 @@ public partial class AnimalDetailViewModel
 
     public AnimalDetailViewModel(MainViewModel main, Animal animal, Action goBack)
     {
+        _main = main;
         Animal = animal;
         _goBack = goBack;
 
         var owner = main.Owners.GetById(animal.OwnerId);
         OwnerName = owner?.Name ?? "Inconnu";
         OwnerPhone = owner?.Phone ?? "";
+        LoadVaccinations();
     }
 
     [RelayCommand] private void Back() => _goBack();
+
+    private void LoadVaccinations()
+    {
+        Vaccinations = _main.Vaccinations.GetByAnimal(Animal.Id);
+        NoVaccination = Vaccinations.Count == 0;
+    }
+
+    [RelayCommand] private void AddVaccination() => OpenVaccinationForm(null);
+    [RelayCommand] private void EditVaccination(Vaccination v) => OpenVaccinationForm(v);
+
+    private void OpenVaccinationForm(Vaccination? vaccination)
+    {
+        var form = new VaccinationFormWindow(
+            new VaccinationFormViewModel(_main.Vaccinations, Animal.Id, vaccination));
+        if (form.ShowDialog() == true) LoadVaccinations();
+    }
+
+    [RelayCommand]
+    private void DeleteVaccination(Vaccination v)
+    {
+        var answer = MessageBox.Show($"Supprimer le vaccin « {v.Vaccine} » ?",
+            "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (answer != MessageBoxResult.Yes) return;
+        _main.Vaccinations.Delete(v);
+        LoadVaccinations();
+    }
 }
