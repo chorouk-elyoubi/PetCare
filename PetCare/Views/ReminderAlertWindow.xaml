@@ -1,0 +1,52 @@
+<Window x:Class="PetCare.Views.ReminderAlertWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rappels de vaccination" Width="360" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <Border Background="{StaticResource Bg}" BorderBrush="{StaticResource Line}"
+            BorderThickness="1" CornerRadius="20" Padding="18">
+        <StackPanel>
+            <!-- En-tête menthe avec la patte -->
+            <Border Background="{StaticResource Mint}" CornerRadius="14" Padding="16" Margin="0,0,0,14">
+                <StackPanel>
+                    <Image Source="{StaticResource Paw}" Width="40" Height="40"/>
+                    <TextBlock Text="Rappels de vaccination" FontSize="19" FontWeight="Bold"
+                               Foreground="{StaticResource Dark}" TextAlignment="Center" Margin="0,8,0,2"/>
+                    <TextBlock x:Name="Subtitle" Foreground="{StaticResource Muted}" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Field}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding AnimalName, Mode=OneWay}" FontSize="15" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Vaccine, Mode=OneWay}" Foreground="{StaticResource Muted}"/>
+                                    <TextBlock Text="{Binding DueDate, StringFormat='Rappel le {0:dd/MM/yyyy}'}"/>
+                                    <TextBlock Text="{Binding Status, Mode=OneWay}" FontWeight="SemiBold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#A85B00"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsLate, Mode=OneWay}" Value="True">
+                                                        <Setter Property="Foreground" Value="#B00020"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Button Content="J’ai compris" Style="{StaticResource Btn}"
+                    IsDefault="True" IsCancel="True"/>
+        </StackPanel>
+    </Border>
+</Window>

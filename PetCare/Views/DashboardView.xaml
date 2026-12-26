@@ -1,0 +1,72 @@
+<UserControl x:Class="PetCare.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+    </UserControl.Resources>
+    <StackPanel>
+        <Border Background="{StaticResource Mint}" CornerRadius="18" Padding="18" Margin="0,0,0,14">
+            <StackPanel>
+                <Image Source="{StaticResource Paw}" Width="34" Height="34" HorizontalAlignment="Left"/>
+                <TextBlock Text="{Binding Greeting, Mode=OneWay}" FontSize="22" FontWeight="Bold"
+                           Foreground="{StaticResource Dark}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Personnel -->
+        <StackPanel Visibility="{Binding IsStaff, Mode=OneWay, Converter={StaticResource Show}}">
+            <Border Style="{StaticResource Field}" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Rendez-vous du jour" Style="{StaticResource Label}" FontSize="13"/>
+                    <TextBlock Text="Bientôt disponible" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource Dark}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Field}" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Rappels de vaccination" Style="{StaticResource Label}" FontSize="13"/>
+                    <TextBlock Text="{Binding ReminderCount, Mode=OneWay}" FontSize="30" FontWeight="Bold"
+                               Foreground="{StaticResource Dark}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Field}" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Animaux" Style="{StaticResource Label}" FontSize="13"/>
+                    <TextBlock Text="{Binding AnimalCount, Mode=OneWay}" FontSize="30" FontWeight="Bold"
+                               Foreground="{StaticResource Dark}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Propriétaire -->
+        <StackPanel Visibility="{Binding IsOwner, Mode=OneWay, Converter={StaticResource Show}}">
+            <Border Style="{StaticResource Field}" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Prochain rendez-vous" Style="{StaticResource Label}" FontSize="13"/>
+                    <TextBlock Text="Bientôt disponible" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource Dark}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Field}" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Prochain rappel" Style="{StaticResource Label}" FontSize="13"/>
+                    <TextBlock Text="{Binding NextReminder, Mode=OneWay}" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource Dark}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="Mes animaux" FontSize="16" FontWeight="Bold" Margin="0,4,0,8"/>
+            <ItemsControl ItemsSource="{Binding MyAnimals}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Field}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Species}" Foreground="{StaticResource Muted}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

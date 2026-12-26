@@ -1,0 +1,74 @@
+<UserControl x:Class="PetCare.Views.AnimalsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Button Content="+ Ajouter un animal" Style="{StaticResource Btn}"
+                Command="{Binding AddCommand}" Margin="0,0,0,12"/>
+
+        <Border Style="{StaticResource Field}">
+            <StackPanel>
+                <TextBlock Text="Rechercher par nom" Style="{StaticResource Label}"/>
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+        </Border>
+
+        <ListBox ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}"
+                 BorderThickness="0" Background="Transparent" Margin="0,0,0,12">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+        </ListBox>
+
+        <TextBlock Text="Aucun animal trouvé." TextAlignment="Center"
+                   Foreground="{StaticResource Muted}">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Field}">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Left" Width="48" Height="48" Margin="0,0,12,0">
+                                <Image Source="{StaticResource Paw}" Width="26" Height="26"/>
+                                <Image Source="{Binding Photo, TargetNullValue={x:Null}}"
+                                       Stretch="UniformToFill"/>
+                            </Grid>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Details}" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text="{Binding OwnerName}" Foreground="{StaticResource Primary}"
+                                           FontSize="12"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Voir la fiche" Style="{StaticResource SoftBtn}"
+                                            Height="30" Width="84" Margin="0,6,6,0"
+                                            Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    <Button Content="Modifier" Style="{StaticResource SoftBtn}"
+                                            Height="30" Width="84" Margin="0,6,6,0"
+                                            Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    <Button Content="Supprimer" Style="{StaticResource SoftBtn}"
+                                            Height="30" Width="84" Margin="0,6,0,0"
+                                            Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>
