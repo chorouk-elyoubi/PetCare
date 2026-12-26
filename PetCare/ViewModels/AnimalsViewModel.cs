@@ -14,7 +14,12 @@ public partial class AnimalsViewModel : ObservableObject
 {
     private readonly MainViewModel _main;
 
+    public List<string> Filters { get; } = ["Tous", "Chiens", "Chats", "Autres"];
+
     [ObservableProperty] private List<AnimalItem> items = [];
+    [ObservableProperty] private string searchText = "";
+    [ObservableProperty] private string filter = "Tous";
+    [ObservableProperty] private bool isEmpty;
 
     public AnimalsViewModel(MainViewModel main)
     {
@@ -22,11 +27,15 @@ public partial class AnimalsViewModel : ObservableObject
         Load();
     }
 
+    partial void OnSearchTextChanged(string value) => Load();
+    partial void OnFilterChanged(string value) => Load();
+
     private void Load()
     {
         var owners = _main.Owners.GetAll().ToDictionary(o => o.Id, o => o.Name);
-        Items = _main.Animals.GetAll()
+        Items = _main.Animals.Search(SearchText, Filter)
             .Select(a => new AnimalItem(a, owners.GetValueOrDefault(a.OwnerId, "Inconnu")))
             .ToList();
+        IsEmpty = Items.Count == 0;
     }
 }
