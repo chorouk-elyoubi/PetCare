@@ -1,0 +1,44 @@
+<UserControl x:Class="PetCare.Views.RemindersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+    </UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="Aucun rappel pour les 30 prochains jours." TextAlignment="Center"
+                   Foreground="{StaticResource Muted}"
+                   Visibility="{Binding IsEmpty, Mode=OneWay, Converter={StaticResource Show}}"/>
+        <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Field}">
+                        <StackPanel>
+                            <TextBlock FontSize="16" FontWeight="Bold" TextWrapping="Wrap">
+                                <Run Text="{Binding AnimalName, Mode=OneWay}"/>
+                                <Run Text="-"/>
+                                <Run Text="{Binding Vaccine, Mode=OneWay}"/>
+                            </TextBlock>
+                            <TextBlock Text="{Binding DueDate, StringFormat='Rappel le {0:dd/MM/yyyy}'}"/>
+                            <TextBlock Text="{Binding Status, Mode=OneWay}" FontWeight="SemiBold">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="#A85B00"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsLate, Mode=OneWay}" Value="True">
+                                                <Setter Property="Foreground" Value="#B00020"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding OwnerName, Mode=OneWay}" Margin="0,6,0,0"
+                                       Foreground="{StaticResource Primary}"/>
+                            <TextBlock Text="{Binding Phone, Mode=OneWay}"
+                                       Foreground="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

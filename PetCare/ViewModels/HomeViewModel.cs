@@ -24,7 +24,7 @@ public partial class HomeViewModel : ObservableObject
         // Chaque rôle voit seulement ses pages (RF-03, RNF-05)
         Tabs = user.Role == UserRole.Personnel
             ? [new("Accueil", "\uE80F"), new("Propriétaires", "\uE716"), new("Animaux", IsPaw: true),
-               new("Rendez-vous", "\uE787"), new("Profil", "\uE77B")]
+               new("Rendez-vous", "\uE787"), new("Rappels", "\uEA8F"), new("Profil", "\uE77B")]
             : [new("Accueil", "\uE80F"), new("Mes animaux", IsPaw: true),
                new("Rendez-vous", "\uE787"), new("Profil", "\uE77B")];
 
@@ -35,6 +35,7 @@ public partial class HomeViewModel : ObservableObject
         partial void OnSelectedChanged(Tab value) => Page = value.Title switch
     {
         "Profil" => new ProfileViewModel(_main, _user),
+        "Rappels" => new RemindersViewModel(_main),
         "Animaux" => new AnimalsViewModel(_main, ShowAnimal),
         _ => new PlaceholderViewModel($"La page « {value.Title} » arrive bientôt.")
     };
