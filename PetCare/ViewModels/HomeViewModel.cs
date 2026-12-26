@@ -32,7 +32,10 @@ public partial class HomeViewModel : ObservableObject
         OnSelectedChanged(selected);
     }
 
-    partial void OnSelectedChanged(Tab value) => Page = value.Title == "Profil"
-        ? new ProfileViewModel(_main, _user)
-        : new PlaceholderViewModel($"La page « {value.Title} » arrive bientôt.");
+        partial void OnSelectedChanged(Tab value) => Page = value.Title switch
+    {
+        "Profil" => new ProfileViewModel(_main, _user),
+        "Animaux" => new AnimalsViewModel(_main),
+        _ => new PlaceholderViewModel($"La page « {value.Title} » arrive bientôt.")
+    };
 }

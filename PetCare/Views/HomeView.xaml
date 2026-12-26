@@ -8,6 +8,10 @@
         <DataTemplate DataType="{x:Type vm:ProfileViewModel}">
             <v:ProfileView/>
         </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:AnimalsViewModel}">
+            <v:AnimalsView/>
+        </DataTemplate>
+
         <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
             <TextBlock Text="{Binding Message}"
                     TextWrapping="Wrap"
