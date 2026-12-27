@@ -10,16 +10,19 @@ public partial class MainViewModel : ObservableObject
     public OwnerRepository Owners { get; }
     public AnimalRepository Animals { get; }
     public VaccinationRepository Vaccinations { get; }
+    public TreatmentRepository Treatments { get; }
 
     [ObservableProperty] private object? current;
 
     public MainViewModel(UserRepository users, OwnerRepository owners,
-                         AnimalRepository animals, VaccinationRepository vaccinations)
+                         AnimalRepository animals, VaccinationRepository vaccinations,
+                         TreatmentRepository treatments)
     {
         Users = users;
         Owners = owners;
         Animals = animals;
         Vaccinations = vaccinations;
+        Treatments = treatments;
         ShowWelcome();
     }
     public void ShowWelcome() => Current = new WelcomeViewModel(this);

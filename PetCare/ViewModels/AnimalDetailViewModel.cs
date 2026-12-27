@@ -20,6 +20,8 @@ public partial class AnimalDetailViewModel : ObservableObject
 
     [ObservableProperty] private List<Vaccination> vaccinations = [];
     [ObservableProperty] private bool noVaccination;
+    [ObservableProperty] private List<Treatment> treatments = [];
+    [ObservableProperty] private bool noTreatment;
 
     public string BirthDate => Animal.BirthDate.ToString("dd/MM/yyyy");
     public string Weight => $"{Animal.Weight} kg";
@@ -49,6 +51,7 @@ public partial class AnimalDetailViewModel : ObservableObject
         OwnerName = owner?.Name ?? "Inconnu";
         OwnerPhone = owner?.Phone ?? "";
         LoadVaccinations();
+        LoadTreatments();
     }
 
     [RelayCommand] private void Back() => _goBack();
@@ -79,5 +82,34 @@ public partial class AnimalDetailViewModel : ObservableObject
         if (answer != MessageBoxResult.Yes) return;
         _main.Vaccinations.Delete(v);
         LoadVaccinations();
+    }
+
+    // Traitements (RF-32)
+    private void LoadTreatments()
+    {
+        Treatments = _main.Treatments.GetByAnimal(Animal.Id);
+        NoTreatment = Treatments.Count == 0;
+    }
+
+    [RelayCommand] private void AddTreatment() => OpenTreatmentForm(null);
+    [RelayCommand] private void EditTreatment(Treatment t) => OpenTreatmentForm(t);
+
+    private void OpenTreatmentForm(Treatment? treatment)
+    {
+        if (!CanEdit) return;
+        var form = new TreatmentFormWindow(
+            new TreatmentFormViewModel(_main.Treatments, Animal.Id, treatment));
+        if (form.ShowDialog() == true) LoadTreatments();
+    }
+
+    [RelayCommand]
+    private void DeleteTreatment(Treatment t)
+    {
+        if (!CanEdit) return;
+        var answer = MessageBox.Show($"Supprimer le traitement « {t.Description} » ?",
+            "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (answer != MessageBoxResult.Yes) return;
+        _main.Treatments.Delete(t);
+        LoadTreatments();
     }
 }

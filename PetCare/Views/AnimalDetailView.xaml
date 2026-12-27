@@ -95,8 +95,41 @@
                 </StackPanel>
             </TabItem>
             <TabItem Header="Traitements">
-                <TextBlock Text="Les traitements arrivent bientôt." TextWrapping="Wrap" TextAlignment="Center"
-                           Foreground="{StaticResource Muted}" Margin="12,24"/>
+                <StackPanel Margin="8">
+                    <Button Visibility="{Binding CanEdit, Mode=OneWay, Converter={StaticResource Show}}"
+                            Content="+ Ajouter un traitement"
+                            Style="{StaticResource Btn}"
+                            Command="{Binding AddTreatmentCommand}" Margin="0,0,0,12"/>
+                    <TextBlock Text="Aucun traitement enregistré." TextAlignment="Center"
+                               Foreground="{StaticResource Muted}"
+                               Visibility="{Binding NoTreatment, Converter={StaticResource Show}}"/>
+                    <ItemsControl ItemsSource="{Binding Treatments}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Field}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Description}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding StartDate, StringFormat='Début : {0:dd/MM/yyyy}'}"/>
+                                        <TextBlock Text="{Binding EndDate, StringFormat='Fin : {0:dd/MM/yyyy}'}"/>
+                                        <TextBlock Text="{Binding Notes}" TextWrapping="Wrap"
+                                                   Foreground="{StaticResource Muted}"/>
+                                        <StackPanel Orientation="Horizontal"
+                                                Visibility="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource Show}}">
+                                            <Button Content="Modifier" Style="{StaticResource SoftBtn}"
+                                                    Height="30" Width="90" Margin="0,6,8,0"
+                                                    Command="{Binding DataContext.EditTreatmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <Button Content="Supprimer" Style="{StaticResource SoftBtn}"
+                                                    Height="30" Width="90" Margin="0,6,0,0"
+                                                    Command="{Binding DataContext.DeleteTreatmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
             </TabItem>
             <TabItem Header="Historique">
                 <TextBlock Text="L’historique arrive bientôt." TextWrapping="Wrap" TextAlignment="Center"
