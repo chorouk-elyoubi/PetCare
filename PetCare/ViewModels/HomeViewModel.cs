@@ -43,6 +43,7 @@ public partial class HomeViewModel : ObservableObject
             "Accueil" => new DashboardViewModel(_main, _user),
             "Profil" => new ProfileViewModel(_main, _user),
             "Rappels" => new RemindersViewModel(_main),
+            "Rendez-vous" => new AppointmentsViewModel(_main, _user),
             "Propriétaires" when _user.Role == UserRole.Personnel => new OwnersViewModel(_main, p => Page = p),
             "Mes animaux" => new MyAnimalsViewModel(_main, _user, p => Page = p),
             "Animaux" => new AnimalsViewModel(_main, ShowAnimal),

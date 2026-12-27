@@ -24,6 +24,7 @@ public partial class App : Application
                var animals = new AnimalRepository(database);
         var vaccinations = new VaccinationRepository(database);
         var treatments = new TreatmentRepository(database);
+        var appointments = new AppointmentRepository(database);
 
         // Animaux de test (ajoutés une seule fois)
         var amal = owners.GetByEmail("amal.bennani@example.com");
@@ -38,6 +39,6 @@ public partial class App : Application
                 Date = DateTime.Today.AddYears(-1), NextDate = DateTime.Today.AddDays(10) });
         }
 
-        new MainWindow { DataContext = new MainViewModel(users, owners, animals, vaccinations, treatments) }.Show();
+        new MainWindow { DataContext = new MainViewModel(users, owners, animals, vaccinations, treatments, appointments) }.Show();
     }
 }
