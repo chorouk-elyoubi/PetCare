@@ -132,8 +132,25 @@
                 </StackPanel>
             </TabItem>
             <TabItem Header="Historique">
-                <TextBlock Text="L’historique arrive bientôt." TextWrapping="Wrap" TextAlignment="Center"
-                           Foreground="{StaticResource Muted}" Margin="12,24"/>
+                <StackPanel Margin="8">
+                    <TextBlock Text="Aucun évènement enregistré." TextAlignment="Center"
+                               Foreground="{StaticResource Muted}"
+                               Visibility="{Binding NoHistory, Converter={StaticResource Show}}"/>
+                    <ItemsControl ItemsSource="{Binding History}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Field}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Date, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                                   Foreground="{StaticResource Muted}"/>
+                                        <TextBlock Text="{Binding Type, Mode=OneWay}" Style="{StaticResource Label}"/>
+                                        <TextBlock Text="{Binding Title, Mode=OneWay}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
             </TabItem>
         </TabControl>
     </StackPanel>
