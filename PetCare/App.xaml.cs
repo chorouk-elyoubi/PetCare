@@ -23,6 +23,8 @@ public partial class App : Application
             owners.Add(new Owner { Name = "Chorouk", Phone = "0666566287", Email = "chorouk2008@gmail.com" });
                var animals = new AnimalRepository(database);
         var vaccinations = new VaccinationRepository(database);
+        var treatments = new TreatmentRepository(database);
+        var appointments = new AppointmentRepository(database);
 
         // Animaux de test (ajoutés une seule fois)
         var amal = owners.GetByEmail("amal.bennani@example.com");
@@ -37,6 +39,6 @@ public partial class App : Application
                 Date = DateTime.Today.AddYears(-1), NextDate = DateTime.Today.AddDays(10) });
         }
 
-        new MainWindow { DataContext = new MainViewModel(users, owners, animals, vaccinations) }.Show();
+        new MainWindow { DataContext = new MainViewModel(users, owners, animals, vaccinations, treatments, appointments) }.Show();
     }
 }

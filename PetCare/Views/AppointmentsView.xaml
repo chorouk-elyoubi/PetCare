@@ -1,0 +1,57 @@
+<UserControl x:Class="PetCare.Views.AppointmentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+    </UserControl.Resources>
+    <StackPanel>
+        <Calendar SelectedDate="{Binding SelectedDate, Mode=TwoWay}" HorizontalAlignment="Center"
+                  PreviewMouseUp="Calendar_PreviewMouseUp"
+                  Visibility="{Binding IsStaff, Mode=OneWay, Converter={StaticResource Show}}"/>
+        <Button Content="{Binding AddLabel, Mode=OneWay}" Style="{StaticResource Btn}"
+                Command="{Binding AddCommand}" Margin="0,8,0,12"/>
+        <TextBlock Text="Aucun rendez-vous." TextAlignment="Center" Foreground="{StaticResource Muted}"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource Show}}"/>
+        <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Field}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title, Mode=OneWay}" FontWeight="Bold" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding When, Mode=OneWay}"/>
+                            <TextBlock Text="{Binding Reason, Mode=OneWay}" TextWrapping="Wrap"
+                                       Foreground="{StaticResource Muted}"/>
+                            <TextBlock Text="{Binding StatusText, Mode=OneWay}" FontWeight="Bold">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="#D97700"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Status, Mode=OneWay}" Value="Confirme">
+                                                <Setter Property="Foreground" Value="#1B7F3A"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Status, Mode=OneWay}" Value="Annule">
+                                                <Setter Property="Foreground" Value="#B00020"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Confirmer" Style="{StaticResource SoftBtn}"
+                                        Height="30" Width="90" Margin="0,6,8,0"
+                                        Visibility="{Binding CanConfirm, Mode=OneWay, Converter={StaticResource Show}}"
+                                        Command="{Binding DataContext.ConfirmCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                                <Button Content="Annuler" Style="{StaticResource SoftBtn}"
+                                        Height="30" Width="90" Margin="0,6,0,0"
+                                        Visibility="{Binding CanCancel, Mode=OneWay, Converter={StaticResource Show}}"
+                                        Command="{Binding DataContext.CancelCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>
