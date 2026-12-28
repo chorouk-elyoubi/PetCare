@@ -18,7 +18,7 @@
             <Border Style="{StaticResource Field}" Padding="16">
                 <StackPanel>
                     <TextBlock Text="Rendez-vous du jour" Style="{StaticResource Label}" FontSize="13"/>
-                    <TextBlock Text="Bientôt disponible" FontSize="18" FontWeight="Bold"
+                    <TextBlock Text="{Binding TodayCount, Mode=OneWay}" FontSize="30" FontWeight="Bold"
                                Foreground="{StaticResource Dark}" TextWrapping="Wrap"/>
                 </StackPanel>
             </Border>
@@ -43,7 +43,7 @@
             <Border Style="{StaticResource Field}" Padding="16">
                 <StackPanel>
                     <TextBlock Text="Prochain rendez-vous" Style="{StaticResource Label}" FontSize="13"/>
-                    <TextBlock Text="Bientôt disponible" FontSize="18" FontWeight="Bold"
+                    <TextBlock Text="{Binding NextAppointment, Mode=OneWay}" FontSize="18" FontWeight="Bold"
                                Foreground="{StaticResource Dark}" TextWrapping="Wrap"/>
                 </StackPanel>
             </Border>
