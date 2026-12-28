@@ -1,4 +1,4 @@
-﻿<Application x:Class="PetCare.App"
+<Application x:Class="PetCare.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:PetCare.ViewModels"
@@ -16,6 +16,9 @@
                 Color="#55635F"/>
         <SolidColorBrush x:Key="Line"
                 Color="#B8C9C4"/>
+        <Thickness x:Key="PageMargin">20</Thickness>
+        <Thickness x:Key="CardMargin">0,0,0,12</Thickness>
+        <Thickness x:Key="CardPadding">16</Thickness>
 
         <DrawingImage x:Key="Paw">
             <DrawingImage.Drawing>
@@ -49,14 +52,20 @@
                     Value="{StaticResource Primary}"/>
             <Setter Property="Foreground"
                     Value="White"/>
-            <Setter Property="Height"
+            <Setter Property="MinHeight"
                     Value="46"/>
+            <Setter Property="Height"
+                    Value="Auto"/>
             <Setter Property="Margin"
                     Value="0,8,0,0"/>
             <Setter Property="FontWeight"
                     Value="SemiBold"/>
             <Setter Property="Cursor"
                     Value="Hand"/>
+            <Setter Property="HorizontalAlignment"
+                    Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -64,7 +73,9 @@
                                 Background="{TemplateBinding Background}"
                                 CornerRadius="12">
                             <ContentPresenter HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"/>
+                                    VerticalAlignment="Center"
+                                    Margin="12,6"
+                                    RecognizesAccessKey="True"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver"
@@ -114,7 +125,9 @@
             <Setter Property="Padding"
                     Value="12,8"/>
             <Setter Property="Margin"
-                    Value="0,0,0,12"/>
+                    Value="{StaticResource CardMargin}"/>
+            <Setter Property="HorizontalAlignment"
+                    Value="Stretch"/>
         </Style>
         <Style x:Key="Label"
                 TargetType="TextBlock">
@@ -130,6 +143,172 @@
                     Value="0"/>
             <Setter Property="FontSize"
                     Value="14"/>
+            <Setter Property="MinHeight"
+                    Value="30"/>
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="TextWrapping"
+                    Value="Wrap"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight"
+                    Value="36"/>
+            <Setter Property="FontSize"
+                    Value="14"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="MinHeight"
+                    Value="36"/>
+            <Setter Property="FontSize"
+                    Value="14"/>
+        </Style>
+        <Style x:Key="BackButton"
+                TargetType="Button"
+                BasedOn="{StaticResource LinkBtn}">
+            <Setter Property="HorizontalAlignment"
+                    Value="Left"/>
+            <Setter Property="Width"
+                    Value="Auto"/>
+            <Setter Property="MinWidth"
+                    Value="0"/>
+            <Setter Property="Height"
+                    Value="40"/>
+            <Setter Property="FontSize"
+                    Value="16"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource Dark}"/>
+            <Setter Property="Margin"
+                    Value="0,0,0,12"/>
+        </Style>
+        <Style x:Key="AnimalPhotoSmall"
+                TargetType="Image">
+            <Setter Property="Width"
+                    Value="56"/>
+            <Setter Property="Height"
+                    Value="56"/>
+            <Setter Property="Stretch"
+                    Value="UniformToFill"/>
+            <Setter Property="Clip">
+                <Setter.Value>
+                    <EllipseGeometry Center="28,28"
+                            RadiusX="28"
+                            RadiusY="28"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TabControl">
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid KeyboardNavigation.TabNavigation="Local">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TabPanel x:Name="HeaderPanel"
+                                    Grid.Row="0"
+                                    IsItemsHost="True"
+                                    Margin="0,0,0,8"
+                                    KeyboardNavigation.TabIndex="1"/>
+                            <Border Grid.Row="1"
+                                    Background="White"
+                                    BorderBrush="{StaticResource Line}"
+                                    BorderThickness="1"
+                                    CornerRadius="14"
+                                    Padding="8">
+                                <ContentPresenter x:Name="PART_SelectedContentHost"
+                                        ContentSource="SelectedContent"
+                                        Margin="0"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground"
+                    Value="{StaticResource Muted}"/>
+            <Setter Property="Padding"
+                    Value="12,8"/>
+            <Setter Property="Margin"
+                    Value="0,0,8,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabBorder"
+                                Background="Transparent"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected"
+                                    Value="True">
+                                <Setter TargetName="TabBorder"
+                                        Property="Background"
+                                        Value="{StaticResource Mint}"/>
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource Primary}"/>
+                                <Setter Property="FontWeight"
+                                        Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PillListBox"
+                TargetType="ListBox">
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility"
+                    Value="Disabled"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding"
+                                Value="12,8"/>
+                        <Setter Property="Margin"
+                                Value="0,0,8,0"/>
+                        <Setter Property="Foreground"
+                                Value="{StaticResource Muted}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Pill"
+                                            Background="Transparent"
+                                            CornerRadius="12"
+                                            Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsSelected"
+                                                Value="True">
+                                            <Setter TargetName="Pill"
+                                                    Property="Background"
+                                                    Value="{StaticResource Mint}"/>
+                                            <Setter Property="Foreground"
+                                                    Value="{StaticResource Primary}"/>
+                                            <Setter Property="FontWeight"
+                                                    Value="SemiBold"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <DataTemplate DataType="{x:Type vm:WelcomeViewModel}">
