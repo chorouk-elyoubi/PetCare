@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using PetCare.Models;
 using PetCare.Repositories;
+using PetCare.Services;
 
 namespace PetCare.ViewModels;
 
@@ -10,16 +11,19 @@ public partial class MainViewModel : ObservableObject
     public OwnerRepository Owners { get; }
     public AnimalRepository Animals { get; }
     public VaccinationRepository Vaccinations { get; }
+    public EmailService Email { get; }
 
     [ObservableProperty] private object? current;
 
     public MainViewModel(UserRepository users, OwnerRepository owners,
-                         AnimalRepository animals, VaccinationRepository vaccinations)
+                         AnimalRepository animals, VaccinationRepository vaccinations,
+                         EmailService email)
     {
         Users = users;
         Owners = owners;
         Animals = animals;
         Vaccinations = vaccinations;
+        Email = email;
         ShowWelcome();
     }
     public void ShowWelcome() => Current = new WelcomeViewModel(this);

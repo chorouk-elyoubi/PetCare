@@ -1,5 +1,6 @@
 using PetCare.Data;
 using PetCare.Models;
+using PetCare.Services;
 using SQLite;
 
 namespace PetCare.Repositories;
@@ -47,6 +48,37 @@ public class OwnerRepository
                 _db.Execute("UPDATE users SET email = ? WHERE email = ? AND role = ?",
                     owner.Email, oldEmail, (int)UserRole.Proprietaire);
         });
+    }
+
+    public User CreateOwnerAccount(int ownerId, string email, string name, string phone, string password)
+    {
+        string normalizedEmail = email.Trim().ToLowerInvariant();
+        User? createdUser = null;
+
+        _db.RunInTransaction(() =>
+        {
+            Owner? owner = _db.Find<Owner>(ownerId);
+            if (owner is null || owner.Email?.Trim().ToLowerInvariant() != normalizedEmail)
+                throw new InvalidOperationException("La fiche propriétaire n’existe plus ou son adresse e-mail a changé.");
+            if (_db.Table<User>().Any(user => user.Email == normalizedEmail))
+                throw new InvalidOperationException("Un compte existe déjà avec cet e-mail.");
+
+            var (hash, salt) = PasswordHasher.Hash(password);
+            createdUser = new User
+            {
+                Email = normalizedEmail,
+                PasswordHash = hash,
+                PasswordSalt = salt,
+                Role = UserRole.Proprietaire
+            };
+
+            owner.Name = name.Trim();
+            owner.Phone = phone.Trim();
+            _db.Update(owner);
+            _db.Insert(createdUser);
+        });
+
+        return createdUser ?? throw new InvalidOperationException("La création du compte a échoué.");
     }
 
     // Supprime le propriétaire et toutes ses données liées (RF-13)

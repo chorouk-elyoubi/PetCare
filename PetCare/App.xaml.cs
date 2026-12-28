@@ -2,6 +2,7 @@
 using PetCare.Data;
 using PetCare.Models;
 using PetCare.Repositories;
+using PetCare.Services;
 using PetCare.ViewModels;
 
 namespace PetCare;
@@ -37,6 +38,9 @@ public partial class App : Application
                 Date = DateTime.Today.AddYears(-1), NextDate = DateTime.Today.AddDays(10) });
         }
 
-        new MainWindow { DataContext = new MainViewModel(users, owners, animals, vaccinations) }.Show();
+        new MainWindow
+        {
+            DataContext = new MainViewModel(users, owners, animals, vaccinations, new EmailService())
+        }.Show();
     }
 }

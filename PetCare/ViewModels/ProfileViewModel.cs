@@ -53,6 +53,7 @@ public partial class ProfileViewModel : ObservableObject
         }
         _owner.Name = EditName.Trim();
         _owner.Phone = EditPhone.Trim();
+        _owner.Address = EditAddress.Trim();
         _main.Owners.Update(_owner);
         IsEditing = false;
         OnPropertyChanged(nameof(Name));

@@ -2,6 +2,48 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:v="clr-namespace:PetCare.Views">
+    <UserControl.Resources>
+        <Style x:Key="RegistrationStep" TargetType="StackPanel">
+            <Setter Property="Visibility" Value="Visible"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsVerificationStep}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="VerificationStep" TargetType="StackPanel">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsVerificationStep}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="VerificationButton" TargetType="Button" BasedOn="{StaticResource Btn}">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsVerificationStep}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="RegistrationButton" TargetType="Button" BasedOn="{StaticResource Btn}">
+            <Setter Property="Visibility" Value="Visible"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsVerificationStep}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ResendButton" TargetType="Button" BasedOn="{StaticResource SoftBtn}">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsVerificationStep}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
     <DockPanel Margin="24,12,24,20">
         <Button DockPanel.Dock="Top"
                 Content="←  PetCare"
@@ -18,52 +60,96 @@
                     TextWrapping="Wrap"
                     Margin="0,8,0,0"/>
             <Button Content="S’inscrire"
-                    Style="{StaticResource Btn}"
+                    Style="{StaticResource RegistrationButton}"
                     Command="{Binding SignUpCommand}"
-                    IsDefault="True"/>
+                    IsEnabled="{Binding CanSubmit}"
+                    IsDefault="{Binding IsRegistrationStep}"/>
+            <Button Content="Vérifier le code et créer mon compte"
+                    Style="{StaticResource VerificationButton}"
+                    Command="{Binding VerifyCodeCommand}"
+                    IsEnabled="{Binding CanSubmit}"
+                    IsDefault="{Binding IsVerificationStep}"/>
+            <Button Content="Renvoyer le code"
+                    Style="{StaticResource ResendButton}"
+                    Command="{Binding ResendCodeCommand}"
+                    IsEnabled="{Binding CanResend}"/>
         </StackPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel>
-                <TextBlock Text="NOUVEAU COMPTE"
-                        Style="{StaticResource Label}"/>
-                <TextBlock Text="Créer un compte propriétaire"
-                        TextWrapping="Wrap"
-                        FontSize="21"
-                        FontWeight="Bold"
-                        Margin="0,10"/>
-                <TextBlock Text="Renseignez vos coordonnées pour accéder au suivi de vos animaux."
-                        TextWrapping="Wrap"
-                        Foreground="{StaticResource Muted}"
-                        Margin="0,0,0,14"/>
-                <Border Style="{StaticResource Field}">
-                    <StackPanel>
-                        <TextBlock Text="Nom complet"
-                                Style="{StaticResource Label}"/>
-                        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Field}">
-                    <StackPanel>
-                        <TextBlock Text="Téléphone"
-                                Style="{StaticResource Label}"/>
-                        <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Field}">
-                    <StackPanel>
-                        <TextBlock Text="Adresse e-mail"
-                                Style="{StaticResource Label}"/>
-                        <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-                </Border>
-                <v:PasswordField Label="Mot de passe"
-                        Password="{Binding Password}"/>
-                <v:PasswordField Label="Confirmer le mot de passe"
-                        Password="{Binding Confirm}"/>
-                <TextBlock Text="Utilisez au moins 8 caractères pour votre mot de passe."
-                        TextWrapping="Wrap"
-                        Foreground="{StaticResource Muted}"
-                        FontSize="12"/>
+                <StackPanel Style="{StaticResource RegistrationStep}">
+                    <TextBlock Text="NOUVEAU COMPTE"
+                            Style="{StaticResource Label}"/>
+                    <TextBlock Text="Créer un compte propriétaire"
+                            TextWrapping="Wrap"
+                            FontSize="21"
+                            FontWeight="Bold"
+                            Margin="0,10"/>
+                    <TextBlock Text="Renseignez vos coordonnées pour accéder au suivi de vos animaux."
+                            TextWrapping="Wrap"
+                            Foreground="{StaticResource Muted}"
+                            Margin="0,0,0,14"/>
+                    <Border Style="{StaticResource Field}">
+                        <StackPanel>
+                            <TextBlock Text="Nom complet"
+                                    Style="{StaticResource Label}"/>
+                            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Field}">
+                        <StackPanel>
+                            <TextBlock Text="Téléphone"
+                                    Style="{StaticResource Label}"/>
+                            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Field}">
+                        <StackPanel>
+                            <TextBlock Text="Adresse e-mail"
+                                    Style="{StaticResource Label}"/>
+                            <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </Border>
+                    <v:PasswordField Label="Mot de passe"
+                            Password="{Binding Password}"/>
+                    <v:PasswordField Label="Confirmer le mot de passe"
+                            Password="{Binding Confirm}"/>
+                    <TextBlock Text="Utilisez au moins 8 caractères pour votre mot de passe."
+                            TextWrapping="Wrap"
+                            Foreground="{StaticResource Muted}"
+                            FontSize="12"/>
+                </StackPanel>
+                <StackPanel Style="{StaticResource VerificationStep}">
+                    <TextBlock Text="VÉRIFICATION DE L’E-MAIL"
+                            Style="{StaticResource Label}"/>
+                    <TextBlock Text="Confirmez votre adresse"
+                            TextWrapping="Wrap"
+                            FontSize="21"
+                            FontWeight="Bold"
+                            Margin="0,10"/>
+                    <TextBlock Text="{Binding VerificationInstructions}"
+                            TextWrapping="Wrap"
+                            Foreground="{StaticResource Muted}"
+                            Margin="0,0,0,14"/>
+                    <Border Style="{StaticResource Field}">
+                        <StackPanel>
+                            <TextBlock Text="Code à 6 chiffres"
+                                    Style="{StaticResource Label}"/>
+                            <TextBox Text="{Binding VerificationCode, UpdateSourceTrigger=PropertyChanged}"
+                                    MaxLength="6"
+                                    HorizontalContentAlignment="Center"
+                                    FontSize="24"
+                                    KeyboardNavigation.TabIndex="0"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="{Binding ResendStatus}"
+                            TextWrapping="Wrap"
+                            Foreground="{StaticResource Muted}"/>
+                    <TextBlock Text="Le code expire après 10 minutes. Vous avez 5 essais par code."
+                            TextWrapping="Wrap"
+                            Foreground="{StaticResource Muted}"
+                            FontSize="12"
+                            Margin="0,8,0,0"/>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
     </DockPanel>
