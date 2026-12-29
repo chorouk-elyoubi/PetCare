@@ -5,6 +5,11 @@ public record ReminderItem(string AnimalName, string Vaccine, DateTime DueDate,
 {
     public bool IsLate => DueDate.Date < DateTime.Today;
 
+    // Texte à envoyer au propriétaire (SMS ou WhatsApp)
+    public string Message =>
+        $"Bonjour {OwnerName}, le rappel du vaccin « {Vaccine} » de {AnimalName} " +
+        $"est prévu le {DueDate:dd/MM/yyyy}. Merci de contacter le centre PetCare.";
+
     public string Status
     {
         get
