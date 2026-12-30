@@ -3,7 +3,12 @@ using PetCare.Models;
 
 namespace PetCare.ViewModels;
 
-public record MyAnimalItem(Animal Animal, string Details);
+public record MyAnimalItem(Animal Animal, string Details)
+{
+    public string Initials => string.Concat(Animal.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(part => char.ToUpperInvariant(part[0])));
+}
 
 // Le propriétaire consulte seulement ses animaux, sans modifier
 public partial class MyAnimalsViewModel

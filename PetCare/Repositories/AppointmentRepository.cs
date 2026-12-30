@@ -24,6 +24,12 @@ public class AppointmentRepository
         _db.Table<Appointment>().Where(a => a.AnimalId == animalId)
            .OrderByDescending(a => a.DateTime).ToList();
 
+    public List<Appointment> GetPending() =>
+        _db.Table<Appointment>()
+            .Where(a => a.Status == AppointmentStatus.EnAttente)
+            .OrderBy(a => a.DateTime)
+            .ToList();
+
     // Uniquement les rendez-vous des animaux de ce propriétaire (RNF-05)
     public List<Appointment> GetByOwner(int ownerId) =>
         _db.Query<Appointment>(
@@ -34,14 +40,54 @@ public class AppointmentRepository
     // Aucun rendez-vous dans le passé (RF-41)
     public static bool DateValide(DateTime dateTime) => dateTime > DateTime.Now;
 
-    public void Add(Appointment appointment) => _db.Insert(appointment);
+    public List<Appointment> GetActiveByDay(DateTime day) =>
+        GetByDay(day)
+            .Where(a => a.Status is AppointmentStatus.EnAttente or AppointmentStatus.Confirme)
+            .ToList();
+
+    public bool TryAdd(Appointment appointment, int? ownerId = null)
+    {
+        bool added = false;
+        _db.RunInTransaction(() =>
+        {
+            if (ownerId is int id
+                && !_db.Table<Animal>().Any(animal =>
+                    animal.Id == appointment.AnimalId && animal.OwnerId == id))
+                return;
+
+            bool occupied = _db.Table<Appointment>().Any(existing =>
+                existing.DateTime == appointment.DateTime
+                && (existing.Status == AppointmentStatus.EnAttente
+                    || existing.Status == AppointmentStatus.Confirme));
+            if (occupied) return;
+
+            _db.Insert(appointment);
+            added = true;
+        });
+        return added;
+    }
+
+    public void Add(Appointment appointment)
+    {
+        if (!TryAdd(appointment))
+            throw new InvalidOperationException("Ce créneau vient d’être réservé. Choisissez une autre heure.");
+    }
 
     public void Confirm(Appointment appointment) =>
         SetStatus(appointment, AppointmentStatus.Confirme);
 
-    // Annuler change le statut : le rendez-vous reste dans l'historique
     public void Cancel(Appointment appointment) =>
         SetStatus(appointment, AppointmentStatus.Annule);
+
+    public void Refuse(Appointment appointment, string reason)
+    {
+        _db.RunInTransaction(() =>
+        {
+            appointment.Status = AppointmentStatus.Refuse;
+            appointment.RefusalReason = reason.Trim();
+            _db.Update(appointment);
+        });
+    }
 
     // Le propriétaire annule seulement un rendez-vous à venir (RF-44)
     public static bool PeutAnnuler(Appointment a) =>

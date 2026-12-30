@@ -112,6 +112,27 @@
             <Setter Property="Background"
                     Value="Transparent"/>
         </Style>
+        <Style x:Key="RecordCardButton"
+                TargetType="Button"
+                BasedOn="{StaticResource LinkBtn}">
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="Margin"
+                    Value="0"/>
+            <Setter Property="MinHeight"
+                    Value="0"/>
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent">
+                            <ContentPresenter/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="Field"
                 TargetType="Border">
             <Setter Property="Background"
@@ -128,6 +149,142 @@
                     Value="{StaticResource CardMargin}"/>
             <Setter Property="HorizontalAlignment"
                     Value="Stretch"/>
+        </Style>
+        <Style x:Key="RecordCard"
+                TargetType="Border"
+                BasedOn="{StaticResource Field}">
+            <Setter Property="Padding"
+                    Value="12"/>
+            <Setter Property="CornerRadius"
+                    Value="14"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#083D36"
+                            BlurRadius="10"
+                            ShadowDepth="2"
+                            Opacity="0.14"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ProfileMenuButton"
+                TargetType="Button">
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="BorderBrush"
+                    Value="Transparent"/>
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+            <Setter Property="Padding"
+                    Value="12,9"/>
+            <Setter Property="MinHeight"
+                    Value="52"/>
+            <Setter Property="HorizontalAlignment"
+                    Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Stretch"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="MenuRow"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="MenuRow"
+                                        Property="Background"
+                                        Value="{StaticResource Mint}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+                                    Value="True">
+                                <Setter TargetName="MenuRow"
+                                        Property="Opacity"
+                                        Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused"
+                                    Value="True">
+                                <Setter TargetName="MenuRow"
+                                        Property="BorderBrush"
+                                        Value="{StaticResource Line}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CardAvatar"
+                TargetType="Border">
+            <Setter Property="Width"
+                    Value="56"/>
+            <Setter Property="Height"
+                    Value="56"/>
+            <Setter Property="CornerRadius"
+                    Value="28"/>
+            <Setter Property="Background"
+                    Value="{StaticResource Mint}"/>
+            <Setter Property="ClipToBounds"
+                    Value="True"/>
+        </Style>
+        <Style x:Key="CardAvatarInitials"
+                TargetType="TextBlock">
+            <Setter Property="Foreground"
+                    Value="{StaticResource Primary}"/>
+            <Setter Property="FontSize"
+                    Value="18"/>
+            <Setter Property="FontWeight"
+                    Value="Bold"/>
+            <Setter Property="HorizontalAlignment"
+                    Value="Center"/>
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+        </Style>
+        <Style x:Key="CardAvatarPhoto"
+                TargetType="Image">
+            <Setter Property="Width"
+                    Value="56"/>
+            <Setter Property="Height"
+                    Value="56"/>
+            <Setter Property="Stretch"
+                    Value="UniformToFill"/>
+            <Setter Property="Clip">
+                <Setter.Value>
+                    <EllipseGeometry Center="28,28"
+                            RadiusX="28"
+                            RadiusY="28"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Source, RelativeSource={RelativeSource Self}}"
+                        Value="{x:Null}">
+                    <Setter Property="Visibility"
+                            Value="Collapsed"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Source, RelativeSource={RelativeSource Self}}"
+                        Value="">
+                    <Setter Property="Visibility"
+                            Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CardChevron"
+                TargetType="TextBlock">
+            <Setter Property="Text"
+                    Value="›"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource Primary}"/>
+            <Setter Property="FontSize"
+                    Value="28"/>
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+            <Setter Property="Margin"
+                    Value="12,0,0,0"/>
         </Style>
         <Style x:Key="Label"
                 TargetType="TextBlock">

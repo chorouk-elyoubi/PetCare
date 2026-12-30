@@ -13,7 +13,7 @@
         WindowState="Normal"
         Background="{StaticResource Bg}">
     <ContentControl Content="{Binding Current}"
-            HorizontalAlignment="Center"
-            MaxWidth="420"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
             IsTabStop="False"/>
 </Window>

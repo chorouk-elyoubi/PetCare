@@ -18,32 +18,27 @@
         <ItemsControl ItemsSource="{Binding Items}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Button Style="{StaticResource LinkBtn}"
-                            Height="Auto"
+                    <Button Style="{StaticResource RecordCardButton}"
                             CommandParameter="{Binding}"
                             Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
-                        <Border Style="{StaticResource Field}"
-                                Width="340"
-                                Margin="0">
-                            <StackPanel Orientation="Horizontal">
-                                <Grid Width="56"
-                                        Height="56"
+                        <Border Style="{StaticResource RecordCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CardAvatar}"
                                         Margin="0,0,12,0">
-                                    <Image Source="{StaticResource Paw}"
-                                            Width="30"/>
-                                    <Image Source="{Binding Animal.PhotoPath}"
-                                            Stretch="UniformToFill"
-                                            Width="56"
-                                            Height="56">
-                                        <Image.Clip>
-                                            <EllipseGeometry Center="28,28"
-                                                    RadiusX="28"
-                                                    RadiusY="28"/>
-                                        </Image.Clip>
-                                    </Image>
-                                </Grid>
-                                <StackPanel VerticalAlignment="Center"
-                                        Width="240">
+                                    <Grid>
+                                        <TextBlock Text="{Binding Initials}"
+                                                Style="{StaticResource CardAvatarInitials}"/>
+                                        <Image Source="{Binding Animal.PhotoPath}"
+                                                Style="{StaticResource CardAvatarPhoto}"/>
+                                    </Grid>
+                                </Border>
+                                <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Animal.Name}"
                                             FontSize="16"
                                             FontWeight="Bold"
@@ -52,7 +47,9 @@
                                             TextWrapping="Wrap"
                                             Foreground="{StaticResource Muted}"/>
                                 </StackPanel>
-                            </StackPanel>
+                                <TextBlock Grid.Column="2"
+                                        Style="{StaticResource CardChevron}"/>
+                            </Grid>
                         </Border>
                     </Button>
                 </DataTemplate>

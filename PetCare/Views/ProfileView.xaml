@@ -3,80 +3,259 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="Show"/>
+        <DataTemplate x:Key="ProfileMenuItemTemplate">
+            <Button Style="{StaticResource ProfileMenuButton}"
+                    Command="{Binding DataContext.OpenSectionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    CommandParameter="{Binding Section}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Icon}"
+                            FontFamily="Segoe MDL2 Assets"
+                            FontSize="17"
+                            Foreground="{StaticResource Primary}"
+                            VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1"
+                            Text="{Binding Title}"
+                            Foreground="{StaticResource Dark}"
+                            FontSize="14"
+                            VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2"
+                            Text="›"
+                            Foreground="{StaticResource Muted}"
+                            FontSize="22"
+                            VerticalAlignment="Center"
+                            Margin="10,0,0,0"/>
+                </Grid>
+            </Button>
+        </DataTemplate>
     </UserControl.Resources>
-    <StackPanel>
-        <TextBlock Text="MON COMPTE"
-                Style="{StaticResource Label}"
-                Margin="0,0,0,12"/>
-        <Border Background="{StaticResource Mint}"
-                CornerRadius="16"
-                Padding="16"
-                Margin="0,0,0,12">
+    <Grid x:Name="ProfileContainer"
+            HorizontalAlignment="Stretch">
+        <Border Style="{StaticResource RecordCard}"
+                Width="{Binding ActualWidth, ElementName=ProfileContainer}"
+                HorizontalAlignment="Center"
+                Margin="0"
+                Padding="18">
             <StackPanel>
-                <TextBlock Text="{Binding Name}"
-                        TextWrapping="Wrap"
-                        FontSize="20"
-                        FontWeight="Bold"/>
-                <TextBlock Text="{Binding Subtitle, Mode=OneWay}"
-                        Foreground="{StaticResource Muted}"/>
-            </StackPanel>
-        </Border>
-        <Border Style="{StaticResource Field}">
-            <StackPanel>
-                <TextBlock Text="ADRESSE E-MAIL"
-                        Style="{StaticResource Label}"/>
-                <TextBlock Text="{Binding Email, Mode=OneWay}"
-                        Margin="0,8"/>
-                <StackPanel Visibility="{Binding IsOwner, Mode=OneWay, Converter={StaticResource Show}}">
-                    <TextBlock Text="TÉLÉPHONE"
-                            Style="{StaticResource Label}"/>
-                    <TextBlock Text="{Binding Phone, Mode=OneWay}"
-                            Margin="0,8"/>
+                <Grid Visibility="{Binding IsMenuVisible, Converter={StaticResource Show}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource CardAvatar}"
+                            Margin="0,0,14,0">
+                        <TextBlock Text="{Binding AvatarLetter}"
+                                Style="{StaticResource CardAvatarInitials}"
+                                FontSize="22"/>
+                    </Border>
+                    <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}"
+                                FontSize="19"
+                                FontWeight="Bold"
+                                Foreground="{StaticResource Dark}"
+                                TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding HeaderSummary}"
+                                Foreground="{StaticResource Muted}"
+                                Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Visibility="{Binding IsSectionVisible, Converter={StaticResource Show}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="‹ Profil"
+                            Style="{StaticResource BackButton}"
+                            Click="BackToMenu_Click"/>
+                    <TextBlock Grid.Column="1"
+                            Text="{Binding SectionTitle}"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource Dark}"
+                            VerticalAlignment="Center"
+                            Margin="12,0,0,12"/>
+                </Grid>
+
+                <Border Height="1"
+                        Background="{StaticResource Line}"
+                        Margin="0,16,0,8"/>
+
+                <StackPanel Visibility="{Binding IsMenuVisible, Converter={StaticResource Show}}">
+                    <ItemsControl ItemsSource="{Binding MenuItems}"
+                            ItemTemplate="{StaticResource ProfileMenuItemTemplate}"/>
+                    <Button Content="Se déconnecter"
+                            Style="{StaticResource SoftBtn}"
+                            Background="#FCE8E6"
+                            Foreground="#A52F2A"
+                            Command="{Binding LogoutCommand}"
+                            Margin="0,12,0,0"/>
                 </StackPanel>
-            </StackPanel>
-        </Border>
-        <StackPanel Visibility="{Binding IsEditing, Converter={StaticResource Show}}">
-            <Border Style="{StaticResource Field}">
-                <StackPanel>
-                    <TextBlock Text="Nom complet"
-                            Style="{StaticResource Label}"/>
-                    <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}"/>
-                </StackPanel>
-            </Border>
-            <Border Style="{StaticResource Field}">
-                <StackPanel>
-                    <TextBlock Text="Téléphone"
-                            Style="{StaticResource Label}"/>
-                    <TextBox Text="{Binding EditPhone, UpdateSourceTrigger=PropertyChanged}"/>
-                </StackPanel>
-            </Border>
-            <Border Style="{StaticResource Field}">
-                <StackPanel>
-                    <TextBlock Text="Adresse"
-                            Style="{StaticResource Label}"/>
+
+                <StackPanel Visibility="{Binding IsEditProfileVisible, Converter={StaticResource Show}}">
+                    <TextBlock Text="Mettez à jour vos coordonnées."
+                            Foreground="{StaticResource Muted}"
+                            Margin="0,0,0,10"/>
+                    <TextBlock Text="Nom complet" Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}"
+                            Margin="0,4,0,10"/>
+                    <TextBlock Text="Adresse e-mail" Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding EditEmail, UpdateSourceTrigger=PropertyChanged}"
+                            Margin="0,4,0,10"/>
+                    <TextBlock Text="Téléphone" Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding EditPhone, UpdateSourceTrigger=PropertyChanged}"
+                            Margin="0,4,0,10"/>
+                    <TextBlock Text="Adresse" Style="{StaticResource Label}"/>
                     <TextBox Text="{Binding EditAddress, UpdateSourceTrigger=PropertyChanged}"
-                            TextWrapping="Wrap"/>
+                            TextWrapping="Wrap"
+                            Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding EditError}"
+                            Foreground="#B3261E"
+                            TextWrapping="Wrap"
+                            Margin="0,8,0,0"/>
+                    <Button Content="Enregistrer les modifications"
+                            Style="{StaticResource Btn}"
+                            Command="{Binding SaveProfileCommand}"/>
+                    <Button Content="Annuler"
+                            Style="{StaticResource LinkBtn}"
+                            Command="{Binding BackToMenuCommand}"/>
                 </StackPanel>
-            </Border>
-            <TextBlock Text="{Binding Error}"
-                    Foreground="#B3261E"
-                    TextWrapping="Wrap"/>
-            <Button Content="Enregistrer"
-                    Style="{StaticResource Btn}"
-                    Command="{Binding SaveCommand}"/>
-            <Button Content="Annuler"
-                    Style="{StaticResource LinkBtn}"
-                    Command="{Binding CancelCommand}"/>
-        </StackPanel>
-        <StackPanel Visibility="{Binding IsOwner, Mode=OneWay, Converter={StaticResource Show}}">
-            <Button Content="Modifier mon profil"
-                    Style="{StaticResource SoftBtn}"
-                    Command="{Binding EditCommand}"/>
-        </StackPanel>
-        <Button Content="Se déconnecter"
-                Style="{StaticResource SoftBtn}"
-                Background="#FCE8E6"
-                Foreground="#A52F2A"
-                Command="{Binding LogoutCommand}"/>
-    </StackPanel>
+
+                <StackPanel Visibility="{Binding IsSecurityVisible, Converter={StaticResource Show}}">
+                    <TextBlock Text="Saisissez votre mot de passe actuel et choisissez-en un nouveau (8 caractères minimum)."
+                            Foreground="{StaticResource Muted}"
+                            TextWrapping="Wrap"
+                            Margin="0,0,0,10"/>
+                    <TextBlock Text="Mot de passe actuel" Style="{StaticResource Label}"/>
+                    <PasswordBox x:Name="CurrentPasswordBox" Margin="0,4,0,10"/>
+                    <TextBlock Text="Nouveau mot de passe" Style="{StaticResource Label}"/>
+                    <PasswordBox x:Name="NewPasswordBox" Margin="0,4,0,10"/>
+                    <TextBlock Text="Confirmer le nouveau mot de passe" Style="{StaticResource Label}"/>
+                    <PasswordBox x:Name="ConfirmPasswordBox" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding PasswordMessage}"
+                            Foreground="{StaticResource Primary}"
+                            TextWrapping="Wrap"
+                            Margin="0,8,0,0"/>
+                    <Button Content="Enregistrer le mot de passe"
+                            Style="{StaticResource Btn}"
+                            Click="ChangePassword_Click"/>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding IsNotificationsVisible, Converter={StaticResource Show}}">
+                    <CheckBox Content="Rappels de santé par e-mail"
+                            IsChecked="{Binding EmailHealthReminders, UpdateSourceTrigger=PropertyChanged}"
+                            Margin="0,0,0,12"/>
+                    <CheckBox Content="Informations de rendez-vous par e-mail"
+                            IsChecked="{Binding EmailAppointmentUpdates, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Les préférences sont enregistrées sur votre compte. L’application n’envoie pas encore ces notifications."
+                            Foreground="{StaticResource Muted}"
+                            FontSize="12"
+                            TextWrapping="Wrap"
+                            Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding NotificationMessage}"
+                            Foreground="{StaticResource Primary}"
+                            Margin="0,8,0,0"/>
+                    <Button Content="Enregistrer les préférences"
+                            Style="{StaticResource Btn}"
+                            Command="{Binding SaveNotificationPreferencesCommand}"/>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding IsActivityVisible, Converter={StaticResource Show}}">
+                    <TextBlock Text="{Binding AnimalCount, StringFormat='Animaux : {0}'}"
+                            Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding AppointmentCount, StringFormat='Rendez-vous : {0}'}"
+                            Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding PendingAppointmentCount, StringFormat='Rendez-vous en attente : {0}'}"
+                            Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding UpcomingVaccinationCount, StringFormat='Vaccinations à venir : {0}'}"/>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding IsHelpVisible, Converter={StaticResource Show}}">
+                    <TextBlock Text="COORDONNÉES DU CENTRE"
+                            Style="{StaticResource Label}"/>
+                    <TextBlock Text="Adresse" Style="{StaticResource Label}" Margin="0,10,0,2"/>
+                    <TextBlock Text="{Binding CenterAddressDisplay}" TextWrapping="Wrap"/>
+                    <TextBlock Text="Horaires d’ouverture" Style="{StaticResource Label}" Margin="0,8,0,2"/>
+                    <TextBlock Text="{Binding CenterHoursDisplay}" TextWrapping="Wrap"/>
+                    <TextBlock Text="Téléphone" Style="{StaticResource Label}" Margin="0,8,0,2"/>
+                    <TextBlock Text="{Binding CenterPhoneDisplay}"/>
+                    <TextBlock Text="E-mail" Style="{StaticResource Label}" Margin="0,8,0,2"/>
+                    <TextBlock Text="{Binding CenterEmailDisplay}"/>
+
+                    <Button Content="Modifier les coordonnées du centre"
+                            Command="{Binding EditCenterContactCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button"
+                                    BasedOn="{StaticResource SoftBtn}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsStaff}"
+                                            Value="False">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsEditingCenterContact}"
+                                            Value="True">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <StackPanel Visibility="{Binding IsEditingCenterContact, Converter={StaticResource Show}}"
+                            Margin="0,10,0,0">
+                        <TextBlock Text="Adresse du centre" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding CenterAddress, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="Wrap"
+                                Margin="0,4,0,8"/>
+                        <TextBlock Text="Horaires d’ouverture" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding CenterOpeningHours, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="Wrap"
+                                Margin="0,4,0,8"/>
+                        <TextBlock Text="Téléphone du centre" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding CenterPhone, UpdateSourceTrigger=PropertyChanged}"
+                                Margin="0,4,0,8"/>
+                        <TextBlock Text="E-mail du centre" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding CenterEmail, UpdateSourceTrigger=PropertyChanged}"
+                                Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding CenterContactMessage}"
+                                Foreground="{StaticResource Primary}"
+                                TextWrapping="Wrap"
+                                Margin="0,8,0,0"/>
+                        <Button Content="Enregistrer les coordonnées"
+                                Style="{StaticResource Btn}"
+                                Command="{Binding SaveCenterContactCommand}"/>
+                        <Button Content="Annuler"
+                                Style="{StaticResource LinkBtn}"
+                                Command="{Binding CancelCenterContactEditCommand}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="QUESTIONS FRÉQUENTES"
+                            Style="{StaticResource Label}"
+                            Margin="0,18,0,8"/>
+                    <ItemsControl ItemsSource="{Binding FrequentlyAskedQuestions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,12">
+                                    <TextBlock Text="{Binding Question}"
+                                            Foreground="{StaticResource Dark}"
+                                            FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Answer}"
+                                            Foreground="{StaticResource Muted}"
+                                            TextWrapping="Wrap"
+                                            Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
 </UserControl>
