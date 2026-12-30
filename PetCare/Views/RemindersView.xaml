@@ -35,6 +35,8 @@
                                        Foreground="{StaticResource Primary}"/>
                             <TextBlock Text="{Binding Phone, Mode=OneWay}"
                                        Foreground="{StaticResource Muted}"/>
+                            <Button Content="Copier le message" Style="{StaticResource SoftBtn}"
+                                    Click="Copy_Click" Margin="0,8,0,0"/>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
