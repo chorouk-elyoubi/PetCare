@@ -35,4 +35,18 @@ public class VaccinationRepository
             .OrderBy(v => v.NextDate)
             .ToList();
     }
+
+    public List<Vaccination> GetUpcomingByOwner(int ownerId)
+    {
+        DateTime today = DateTime.Today;
+        return _db.Query<Vaccination>(
+                "SELECT v.* FROM vaccinations v " +
+                "JOIN animals a ON a.id = v.animal_id " +
+                "WHERE a.owner_id = ?", ownerId)
+            .GroupBy(v => (v.AnimalId, Name: v.Vaccine.Trim().ToLowerInvariant()))
+            .Select(group => group.OrderByDescending(v => v.Date).First())
+            .Where(v => v.NextDate.Date >= today)
+            .OrderBy(v => v.NextDate)
+            .ToList();
+    }
 }

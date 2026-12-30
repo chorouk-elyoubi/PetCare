@@ -22,21 +22,33 @@
         <ItemsControl ItemsSource="{Binding Items}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Button Style="{StaticResource LinkBtn}"
-                            Height="Auto"
-                            HorizontalContentAlignment="Stretch"
+                    <Button Style="{StaticResource RecordCardButton}"
                             Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                             CommandParameter="{Binding}">
-                        <Border Style="{StaticResource Field}"
-                                Width="340"
-                                Margin="0">
-                            <StackPanel>
-                                <TextBlock Text="{Binding Name}"
-                                        Foreground="{StaticResource Dark}"
-                                        FontWeight="Bold"/>
-                                <TextBlock Text="{Binding Details}"
-                                        Foreground="{StaticResource Muted}"/>
-                            </StackPanel>
+                        <Border Style="{StaticResource RecordCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CardAvatar}"
+                                        Margin="0,0,12,0">
+                                    <TextBlock Text="{Binding Initials}"
+                                            Style="{StaticResource CardAvatarInitials}"/>
+                                </Border>
+                                <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}"
+                                            FontSize="16"
+                                            Foreground="{StaticResource Dark}"
+                                            FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Details}"
+                                            Foreground="{StaticResource Muted}"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2"
+                                        Style="{StaticResource CardChevron}"/>
+                            </Grid>
                         </Border>
                     </Button>
                 </DataTemplate>

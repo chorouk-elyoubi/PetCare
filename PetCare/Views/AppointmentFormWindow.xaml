@@ -1,22 +1,19 @@
 <Window x:Class="PetCare.Views.AppointmentFormWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Rendez-vous" Width="400" Height="500"
-        WindowStartupLocation="CenterOwner" Background="{StaticResource Bg}">
+        xmlns:v="clr-namespace:PetCare.Views"
+        Title="Rendez-vous"
+        Width="620"
+        Height="760"
+        MinWidth="420"
+        MinHeight="540"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Bg}">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20">
-            <TextBlock Text="Animal" Style="{StaticResource Label}"/>
-            <ComboBox ItemsSource="{Binding Animals}" SelectedItem="{Binding Animal}"
-                      DisplayMemberPath="Name" Margin="0,4,0,12"/>
-            <TextBlock Text="Date" Style="{StaticResource Label}"/>
-            <DatePicker SelectedDate="{Binding Date}" Margin="0,4,0,12"/>
-            <TextBlock Text="Heure" Style="{StaticResource Label}"/>
-            <ComboBox ItemsSource="{Binding Hours}" SelectedItem="{Binding Hour}" Margin="0,4,0,12"/>
-            <TextBlock Text="Motif" Style="{StaticResource Label}"/>
-            <Border Style="{StaticResource Field}"><TextBox Text="{Binding Reason}"/></Border>
-            <TextBlock Text="{Binding Error}" Foreground="#B00020" TextWrapping="Wrap"/>
-            <Button Content="Enregistrer" Style="{StaticResource Btn}" Command="{Binding SaveCommand}"/>
-            <Button Content="Fermer" Style="{StaticResource LinkBtn}" IsCancel="True"/>
-        </StackPanel>
+        <Border Style="{StaticResource RecordCard}"
+                Margin="16"
+                Padding="18">
+            <v:AppointmentRequestFormView/>
+        </Border>
     </ScrollViewer>
 </Window>

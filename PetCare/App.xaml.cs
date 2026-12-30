@@ -14,6 +14,8 @@ public partial class App : Application
         base.OnStartup(e);
         var database = new DatabaseService();
         var users = new UserRepository(database);
+        var notificationPreferences = new UserNotificationPreferencesRepository(database);
+        var centerContactInformation = new CenterContactInformationRepository(database);
         var owners = new OwnerRepository(database);
 
         // Données de test
@@ -63,7 +65,9 @@ public partial class App : Application
         new MainWindow
         {
             DataContext = new MainViewModel(
-                users, owners, animals, vaccinations, new EmailService(), treatments, appointments)
+                users, notificationPreferences, centerContactInformation,
+                owners, animals, vaccinations,
+                new EmailService(), treatments, appointments)
         }.Show();
     }
 }

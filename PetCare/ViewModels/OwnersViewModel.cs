@@ -8,6 +8,9 @@ public record OwnerItem(Owner Owner, int Count)
 {
     public string Name => Owner.Name;
     public string Details => $"{Owner.Phone} · {Count} {(Count > 1 ? "animaux" : "animal")}";
+    public string Initials => string.Concat(Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(part => char.ToUpperInvariant(part[0])));
 }
 
 // Liste et recherche (RF-10, RF-11) : réservé au personnel

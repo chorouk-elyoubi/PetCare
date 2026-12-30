@@ -42,12 +42,30 @@
                 Orientation="Horizontal"
                 Margin="16,16,16,8">
             <Border Background="{StaticResource Mint}"
-                    CornerRadius="10"
-                    Padding="8"
+                    Width="54"
+                    Height="54"
+                    CornerRadius="27"
                     Margin="0,0,10,0">
-                <Image Source="{StaticResource Paw}"
-                        Width="20"
-                        Height="20"/>
+                <Grid>
+                    <Image Source="{StaticResource Paw}"
+                            Width="22"
+                            Height="22">
+                        <Image.Style>
+                            <Style TargetType="Image">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsProfileSelected}"
+                                            Value="True">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                    <TextBlock Text="{Binding ProfileInitials}"
+                            Style="{StaticResource CardAvatarInitials}"
+                            Visibility="{Binding IsProfileSelected, Converter={StaticResource Show}}"/>
+                </Grid>
             </Border>
             <TextBlock Text="{Binding Selected.Title}"
                     FontSize="20"
@@ -118,7 +136,9 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <ContentControl Content="{Binding Page}"
                     Margin="16,8"
-                    IsTabStop="False"/>
+                    HorizontalContentAlignment="Stretch"
+                    IsTabStop="False">
+            </ContentControl>
         </ScrollViewer>
     </DockPanel>
 </UserControl>

@@ -52,7 +52,6 @@
                             Command="{Binding DataContext.OpenAnimalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                             CommandParameter="{Binding}">
                         <Border Style="{StaticResource Field}"
-                                Width="340"
                                 Margin="0">
                             <StackPanel>
                                 <TextBlock Text="{Binding Name}"

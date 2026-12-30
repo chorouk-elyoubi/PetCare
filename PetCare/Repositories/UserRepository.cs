@@ -39,6 +39,18 @@ public class UserRepository
         return PasswordHasher.Verify(password, user.PasswordHash, user.PasswordSalt) ? user : null;
     }
 
+    public bool ChangePassword(User user, string currentPassword, string newPassword)
+    {
+        if (!PasswordHasher.Verify(currentPassword, user.PasswordHash, user.PasswordSalt))
+            return false;
+
+        var (hash, salt) = PasswordHasher.Hash(newPassword);
+        user.PasswordHash = hash;
+        user.PasswordSalt = salt;
+        _db.Update(user);
+        return true;
+    }
+
     // Compte du personnel préparé à l'avance (données de test)
     public void EnsureStaffAccount()
     {

@@ -2,7 +2,7 @@ using SQLite;
 
 namespace PetCare.Models;
 
-public enum AppointmentStatus { EnAttente, Confirme, Annule }
+public enum AppointmentStatus { EnAttente, Confirme, Annule, Refuse }
 
 [Table("appointments")]
 public class Appointment
@@ -16,6 +16,10 @@ public class Appointment
     public DateTime DateTime { get; set; }
     [Column("reason")]
     public string Reason { get; set; } = "";
+    [Column("description")]
+    public string Description { get; set; } = "";
+    [Column("refusal_reason")]
+    public string RefusalReason { get; set; } = "";
     [Column("status")]
     public AppointmentStatus Status { get; set; }
 }

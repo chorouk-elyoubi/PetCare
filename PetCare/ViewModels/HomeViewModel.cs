@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -18,6 +19,10 @@ public partial class HomeViewModel : ObservableObject
 
     [ObservableProperty] private Tab selected;
     [ObservableProperty] private object? page;
+    private ProfileViewModel? _activeProfile;
+
+    public string ProfileInitials => _activeProfile?.Initials ?? "";
+    public bool IsProfileSelected => Selected.Title == "Profil";
 
     public HomeViewModel(MainViewModel main, User user)
     {
@@ -38,7 +43,9 @@ public partial class HomeViewModel : ObservableObject
         Application.Current.Dispatcher.InvokeAsync(ShowAlert, DispatcherPriority.ApplicationIdle);
     }
 
-        partial void OnSelectedChanged(Tab value) => Page = value.Title switch
+    partial void OnSelectedChanged(Tab value)
+    {
+        Page = value.Title switch
         {
             "Accueil" => new DashboardViewModel(_main, _user),
             "Profil" => new ProfileViewModel(_main, _user),
@@ -49,6 +56,20 @@ public partial class HomeViewModel : ObservableObject
             "Animaux" => new AnimalsViewModel(_main, ShowAnimal),
             _ => new PlaceholderViewModel($"La page « {value.Title} » arrive bientôt.")
         };
+        if (_activeProfile is not null)
+            _activeProfile.PropertyChanged -= OnActiveProfilePropertyChanged;
+        _activeProfile = Page as ProfileViewModel;
+        if (_activeProfile is not null)
+            _activeProfile.PropertyChanged += OnActiveProfilePropertyChanged;
+        OnPropertyChanged(nameof(ProfileInitials));
+        OnPropertyChanged(nameof(IsProfileSelected));
+    }
+
+    private void OnActiveProfilePropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ProfileViewModel.Initials))
+            OnPropertyChanged(nameof(ProfileInitials));
+    }
 
     // Ouvre la fiche ; « Retour » recharge la page de l'onglet actif
     private void ShowAnimal(Animal animal) =>
