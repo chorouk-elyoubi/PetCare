@@ -13,5 +13,8 @@
     <PackageReference Include="MailKit" Version="5.2.0" />
     <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
   </ItemGroup>
+    <ItemGroup>
+  <Resource Include="Assets\*.png" />
+</ItemGroup>
 
 </Project>
