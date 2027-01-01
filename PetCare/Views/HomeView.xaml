@@ -1,144 +1,233 @@
 <UserControl x:Class="PetCare.Views.HomeView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:v="clr-namespace:PetCare.Views"
-        xmlns:vm="clr-namespace:PetCare.ViewModels">
+             xmlns:vm="clr-namespace:PetCare.ViewModels"
+             Background="{StaticResource Bg}">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="Show"/>
+        <SolidColorBrush x:Key="HomePrimary" Color="#006A60"/>
+        <SolidColorBrush x:Key="HomeMint" Color="#DFF2EC"/>
+        <SolidColorBrush x:Key="HomeText" Color="#173C38"/>
+        <SolidColorBrush x:Key="HomeMuted" Color="#71817E"/>
         <DataTemplate DataType="{x:Type vm:ProfileViewModel}">
             <v:ProfileView/>
         </DataTemplate>
-                <DataTemplate DataType="{x:Type vm:AnimalsViewModel}">
+        <DataTemplate DataType="{x:Type vm:AnimalsViewModel}">
             <v:AnimalsView/>
         </DataTemplate>
-
         <DataTemplate DataType="{x:Type vm:AnimalDetailViewModel}">
             <v:AnimalDetailView/>
         </DataTemplate>
-
         <DataTemplate DataType="{x:Type vm:RemindersViewModel}">
             <v:RemindersView/>
         </DataTemplate>
-
         <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
             <v:DashboardView/>
         </DataTemplate>
-
         <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
             <TextBlock Text="{Binding Message}"
-                    TextWrapping="Wrap"
-                    Foreground="{StaticResource Muted}"
-                    Margin="0,30"
-                    TextAlignment="Center"/>
+                       TextWrapping="Wrap"
+                       Foreground="{StaticResource Muted}"
+                       Margin="0,30"
+                       TextAlignment="Center"/>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:OwnersViewModel}"><v:OwnersView/></DataTemplate>
-        <DataTemplate DataType="{x:Type vm:OwnerFormViewModel}"> <v:OwnerFormView/></DataTemplate>
-        <DataTemplate DataType="{x:Type vm:OwnerDetailViewModel}"> <v:OwnerDetailView/></DataTemplate>
-        <DataTemplate DataType="{x:Type vm:AppointmentsViewModel}"><v:AppointmentsView/></DataTemplate>
-        <DataTemplate DataType="{x:Type vm:MyAnimalsViewModel}"><v:MyAnimalsView/> </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OwnersViewModel}">
+            <v:OwnersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OwnerFormViewModel}">
+            <v:OwnerFormView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OwnerDetailViewModel}">
+            <v:OwnerDetailView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AppointmentsViewModel}">
+            <v:AppointmentsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MyAnimalsViewModel}">
+            <v:MyAnimalsView/>
+        </DataTemplate>
     </UserControl.Resources>
     <DockPanel>
-        <StackPanel DockPanel.Dock="Top"
-                Orientation="Horizontal"
-                Margin="16,16,16,8">
-            <Border Background="{StaticResource Mint}"
-                    Width="54"
-                    Height="54"
-                    CornerRadius="27"
-                    Margin="0,0,10,0">
-                <Grid>
-                    <Image Source="{StaticResource Paw}"
-                            Width="22"
-                            Height="22">
-                        <Image.Style>
-                            <Style TargetType="Image">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsProfileSelected}"
-                                            Value="True">
-                                        <Setter Property="Visibility"
-                                                Value="Collapsed"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Image.Style>
-                    </Image>
-                    <TextBlock Text="{Binding ProfileInitials}"
-                            Style="{StaticResource CardAvatarInitials}"
-                            Visibility="{Binding IsProfileSelected, Converter={StaticResource Show}}"/>
-                </Grid>
+        <Grid DockPanel.Dock="Top" Margin="16,12,16,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border Width="50"
+                    Height="50"
+                    CornerRadius="25"
+                    Background="{StaticResource HomeMint}">
+                <Image Source="{StaticResource Paw}" Width="25" Height="25"/>
             </Border>
-            <TextBlock Text="{Binding Selected.Title}"
-                    FontSize="20"
-                    FontWeight="Bold"
-                    VerticalAlignment="Center"/>
-        </StackPanel>
-        <ListBox DockPanel.Dock="Bottom"
-                ItemsSource="{Binding Tabs}"
-                SelectedItem="{Binding Selected}"
-                BorderThickness="0"
-                Background="White">
-            <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <UniformGrid Rows="1"/>
-                </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-            <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem">
-                    <Setter Property="Foreground"
-                            Value="{StaticResource Muted}"/>
-                    <Setter Property="Cursor"
-                            Value="Hand"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="ListBoxItem">
-                                <Border x:Name="B"
-                                        Background="Transparent"
-                                        CornerRadius="14"
-                                        Padding="0,6"
-                                        Margin="2,4">
-                                    <ContentPresenter HorizontalAlignment="Center"/>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsSelected"
-                                            Value="True">
-                                        <Setter TargetName="B"
-                                                Property="Background"
-                                                Value="{StaticResource Mint}"/>
-                                        <Setter Property="Foreground"
-                                                Value="{StaticResource Primary}"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </ListBox.ItemContainerStyle>
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel>
-                        <Grid Height="20">
-                            <TextBlock Text="{Binding Icon}"
-                                    FontFamily="Segoe MDL2 Assets"
-                                    FontSize="17"
-                                    HorizontalAlignment="Center"/>
-                            <Image Source="{StaticResource Paw}"
-                                    Width="18"
-                                    Visibility="{Binding IsPaw, Converter={StaticResource Show}}"/>
-                        </Grid>
-                        <TextBlock Text="{Binding Title}"
-                                FontSize="10"
-                                HorizontalAlignment="Center"
-                                Margin="0,3,0,0"/>
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,4,0">
+                <TextBlock Text="{Binding Selected.Title}"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource HomeText}"/>
+                <TextBlock Text="Bienvenue sur PetCare !"
+                           FontSize="11"
+                           Foreground="{StaticResource HomeMuted}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Selected.Title}" Value="Accueil">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="38"
+                        Height="38"
+                        CornerRadius="19"
+                        Background="White"
+                        Margin="0,0,8,0"
+                        ToolTip="Notifications">
+                    <TextBlock Text="&#xE7ED;"
+                               FontFamily="Segoe MDL2 Assets"
+                               FontSize="17"
+                               Foreground="{StaticResource HomePrimary}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+                <Button Width="38"
+                        Height="38"
+                        Padding="0"
+                        Margin="0"
+                        Background="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        ToolTip="Profil"
+                        Command="{Binding NavigateToCommand}"
+                        CommandParameter="Profil">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="ProfileCircle"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="19">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="ProfileCircle" Property="Background" Value="{StaticResource HomeMint}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Grid>
+                        <TextBlock Text="&#xE77B;"
+                                   FontFamily="Segoe MDL2 Assets"
+                                   FontSize="17"
+                                   Foreground="{StaticResource HomePrimary}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsProfileSelected}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="{Binding ProfileInitials}"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource HomePrimary}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Visibility="{Binding IsProfileSelected, Converter={StaticResource Show}}"/>
+                    </Grid>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Border DockPanel.Dock="Bottom"
+                Background="White"
+                CornerRadius="22"
+                Padding="4"
+                Margin="8,4,8,8">
+            <ListBox ItemsSource="{Binding Tabs}"
+                     SelectedItem="{Binding Selected}"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Foreground" Value="{StaticResource HomeMuted}"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="NavigationItem"
+                                            Background="Transparent"
+                                            CornerRadius="18"
+                                            Padding="3,7"
+                                            Margin="2">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="NavigationItem"
+                                                    Property="Background"
+                                                    Value="{StaticResource HomeMint}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource HomePrimary}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="NavigationItem"
+                                                    Property="Opacity"
+                                                    Value="0.82"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel MinWidth="58">
+                            <Grid Height="22">
+                                <TextBlock Text="{Binding Icon}"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="19"
+                                           HorizontalAlignment="Center"/>
+                                <Image Source="{StaticResource Paw}"
+                                       Width="20"
+                                       Height="20"
+                                       Visibility="{Binding IsPaw, Converter={StaticResource Show}}"/>
+                            </Grid>
+                            <TextBlock Text="{Binding Title}"
+                                       FontSize="10"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,3,0,0"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
             <ContentControl Content="{Binding Page}"
-                    Margin="16,8"
-                    HorizontalContentAlignment="Stretch"
-                    IsTabStop="False">
-            </ContentControl>
+                            Margin="16,6"
+                            HorizontalContentAlignment="Stretch"
+                            IsTabStop="False"/>
         </ScrollViewer>
     </DockPanel>
 </UserControl>

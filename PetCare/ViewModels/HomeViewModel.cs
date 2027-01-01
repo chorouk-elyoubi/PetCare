@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using PetCare.Models;
 using PetCare.Views;
 
@@ -74,6 +75,14 @@ public partial class HomeViewModel : ObservableObject
     // Ouvre la fiche ; « Retour » recharge la page de l'onglet actif
     private void ShowAnimal(Animal animal) =>
         Page = new AnimalDetailViewModel(_main, animal, () => OnSelectedChanged(Selected));
+
+    [RelayCommand]
+    private void NavigateTo(string title)
+    {
+        var destination = Tabs.FirstOrDefault(tab => tab.Title == title);
+        if (destination is not null)
+            Selected = destination;
+    }
 
     private void ShowAlert()
     {
